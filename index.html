@@ -4,51 +4,186 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AL MUNAA PDF</title>
+
 <style>
+* {
+  box-sizing: border-box;
+}
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #f5f1e8;
+  background: #f5f2e9;
   color: #26352c;
+  text-align: center;
 }
 header {
-  background: #174b37;
+  background: #176b45;
   color: white;
-  text-align: center;
-  padding: 28px 15px;
+  padding: 30px 15px;
 }
-h1 { margin: 0; font-size: 27px; }
-main { padding: 20px; }
-.menu {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
+header h1 {
+  margin: 0;
+  font-size: 30px;
 }
-.menu button {
-  padding: 24px 8px;
-  border: 0;
-  border-radius: 12px;
+header p {
+  margin-bottom: 0;
+}
+.languages {
+  margin: 20px auto;
+}
+.languages button {
+  padding: 10px;
+  margin: 4px;
+  border: 1px solid #176b45;
+  border-radius: 8px;
   background: white;
-  color: #174b37;
-  font-size: 17px;
+  font-size: 15px;
+}
+main {
+  padding: 15px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  max-width: 500px;
+  margin: auto;
+}
+.item {
+  background: white;
+  border-radius: 12px;
+  padding: 25px 10px;
+  box-shadow: 0 2px 8px #00000015;
+  color: #176b45;
+  font-size: 18px;
   font-weight: bold;
+  border: 1px solid #e3e3e3;
+}
+.item:active {
+  background: #e5efe8;
+}
+#message {
+  margin: 25px auto;
+  max-width: 500px;
+  padding: 15px;
+}
+footer {
+  padding: 20px;
+  color: #666;
 }
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>AL MUNAA PDF</h1>
-<p>La tua biblioteca digitale</p>
+  <h1>AL MUNAA PDF</h1>
+  <p id="subtitle">La tua biblioteca digitale</p>
 </header>
-<main>
-<div class="menu">
-<button>Durus</button>
-<button>Khassida</button>
-<button>Corano</button>
-<button>PDF</button>
-<button>Audio</button>
-<button>Preferiti</button>
+
+<div class="languages">
+  <button onclick="changeLanguage('it')">🇮🇹 Italiano</button>
+  <button onclick="changeLanguage('fr')">🇫🇷 Français</button>
+  <button onclick="changeLanguage('wo')">🇸🇳 Wolof</button>
+  <button onclick="changeLanguage('ar')">🇸🇦 العربية</button>
 </div>
+
+<main>
+  <div class="grid">
+    <button class="item" onclick="openSection('durus')" id="durus">📚 Durus</button>
+    <button class="item" onclick="openSection('khassida')" id="khassida">📖 Khassida</button>
+    <button class="item" onclick="openSection('corano')" id="corano">☪️ Corano</button>
+    <button class="item" onclick="openSection('pdf')" id="pdf">📄 PDF</button>
+    <button class="item" onclick="openSection('audio')" id="audio">🎧 Audio</button>
+    <button class="item" onclick="openSection('preferiti')" id="preferiti">⭐ Preferiti</button>
+  </div>
+
+  <div id="message">
+    Benvenuto in AL MUNAA PDF!
+  </div>
 </main>
+
+<footer>
+  AL MUNAA PDF
+</footer>
+
+<script>
+const translations = {
+  it: {
+    subtitle: "La tua biblioteca digitale",
+    durus: "📚 Lezioni",
+    khassida: "📖 Khassida",
+    corano: "☪️ Corano",
+    pdf: "📄 PDF",
+    audio: "🎧 Audio",
+    preferiti: "⭐ Preferiti",
+    welcome: "Benvenuto in AL MUNAA PDF!",
+    message: "Sezione selezionata: "
+  },
+  fr: {
+    subtitle: "Votre bibliothèque numérique",
+    durus: "📚 Leçons",
+    khassida: "📖 Khassida",
+    corano: "☪️ Coran",
+    pdf: "📄 PDF",
+    audio: "🎧 Audio",
+    preferiti: "⭐ Favoris",
+    welcome: "Bienvenue dans AL MUNAA PDF !",
+    message: "Section sélectionnée : "
+  },
+  wo: {
+    subtitle: "Sa bibliyotek bu dijital",
+    durus: "📚 Jàngat",
+    khassida: "📖 Xassida",
+    corano: "☪️ Alxuraan",
+    pdf: "📄 PDF",
+    audio: "🎧 Audio",
+    preferiti: "⭐ Bëgg-bëgg",
+    welcome: "Dalal ak jàmm ci AL MUNAA PDF!",
+    message: "Sa wàll : "
+  },
+  ar: {
+    subtitle: "مكتبتك الرقمية",
+    durus: "📚 الدروس",
+    khassida: "📖 القصائد",
+    corano: "☪️ القرآن",
+    pdf: "📄 ملفات PDF",
+    audio: "🎧 الصوتيات",
+    preferiti: "⭐ المفضلة",
+    welcome: "مرحباً بكم في AL MUNAA PDF!",
+    message: "القسم المختار: "
+  }
+};
+
+let currentLanguage = "it";
+
+function changeLanguage(language) {
+  currentLanguage = language;
+  const t = translations[language];
+
+  document.documentElement.lang = language;
+  document.documentElement.dir =
+    language === "ar" ? "rtl" : "ltr";
+
+  document.getElementById("subtitle").textContent = t.subtitle;
+
+  ["durus", "khassida", "corano", "pdf", "audio", "preferiti"]
+    .forEach(id => {
+      document.getElementById(id).textContent = t[id];
+    });
+
+  document.getElementById("message").textContent = t.welcome;
+}
+
+function openSection(section) {
+  const t = translations[currentLanguage];
+  document.getElementById("message").textContent =
+    t.message + document.getElementById(section).textContent;
+}
+
+changeLanguage("it");
+</script>
+
 </body>
 </html>
+
