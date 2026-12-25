@@ -177,6 +177,13 @@ function changeLanguage(language) {
 
 function openSection(section) {
   const t = translations[currentLanguage];
+
+  if (section === "PDF") {
+    document.getElementById("message").innerHTML =
+      '<a href="PDF/Mawahibal%20khadiimi.pdf" target="_blank">Mawahibal khadiimi.pdf</a>';
+    return;
+  }
+
   document.getElementById("message").textContent =
     t.message + document.getElementById(section).textContent;
 }
