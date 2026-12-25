@@ -179,9 +179,8 @@ function openSection(section) {
   const t = translations[currentLanguage];
 
   if (section === "PDF") {
-    document.getElementById("message").innerHTML =
-      '<a href="PDF/Mawahibal%20khadiimi.pdf" target="_blank">Mawahibal khadiimi.pdf</a>';
-    return;
+  window.open("PDF/Mawahibal%20khadiimi.pdf", "_blank");
+  return;
   }
 
   document.getElementById("message").textContent =
